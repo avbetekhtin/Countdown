@@ -1,5 +1,37 @@
 # Countdown
 
+## Android TV / Google TV
+
+The separate `tv` module installs alongside the phone app as `Countdown TV`
+(package `ru.countdown.app.tv`). Android 8.0 or later is required.
+Samsung Tizen and LG webOS do not support this APK.
+
+- Separate hour (00-99), minute (00-59), and second (00-59) controls.
+- Landscape layout with large text, remote D-pad/OK navigation and focus outlines.
+- TV launcher entry and dedicated banner; no touchscreen required.
+- Foreground countdown continues after Home/Back; reopen to see the remaining time.
+- Enable device administration from the app for automatic screen locking. Some TV
+  firmware does not expose this feature. Without it the timer only finishes its
+  countdown; it cannot force the television off or close other apps.
+- Screen locking is not a guaranteed TV power-off/HDMI-CEC command. Firmware power
+  management may delay background work. Force-stop and reboot do not preserve a
+  running timer; check the behavior on the intended television before use.
+
+Build in Android Studio by selecting the `tv` run configuration, or run:
+
+```text
+gradlew.bat :tv:assembleDebug :tv:lintDebug
+adb install -r Countdown-TV-debug.apk
+```
+
+The TV APK is published separately at [Countdown-TV-debug.apk](https://github.com/avbetekhtin/Countdown/raw/refs/heads/main/Countdown-TV-debug.apk).
+The phone APK remains [Countdown-debug.apk](https://github.com/avbetekhtin/Countdown/raw/refs/heads/main/Countdown-debug.apk).
+
+TV device checks: launch from the TV home screen, navigate all time controls with
+the D-pad and OK, try 00:00:10, cancel a timer, then run one after pressing Home.
+Check device administration support and the result at expiry. Build/lint checks
+do not substitute for these tests on the actual TV firmware.
+
 Android sleep timer built with Kotlin and Jetpack Compose.
 
 ## What it does

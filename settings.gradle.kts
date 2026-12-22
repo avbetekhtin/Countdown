@@ -16,3 +16,4 @@ dependencyResolutionManagement {
 
 rootProject.name = "Countdown"
 include(":app")
+include(":tv")

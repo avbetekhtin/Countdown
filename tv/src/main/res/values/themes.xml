@@ -1,0 +1,10 @@
+<resources>
+    <style name="Theme.CountdownTv" parent="android:style/Theme.Material.NoActionBar">
+        <item name="android:fontFamily">sans</item>
+        <item name="android:windowBackground">@color/countdown_tv_background</item>
+        <item name="android:colorAccent">#7777FF</item>
+        <item name="android:navigationBarColor">#10111A</item>
+        <item name="android:statusBarColor">#10111A</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+</resources>

@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">Countdown TV</string>
+    <string name="device_admin_description">Разрешение для блокировки экрана после завершения таймера.</string>
+</resources>
