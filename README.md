@@ -13,6 +13,9 @@ Samsung Tizen and LG webOS do not support this APK.
 - Enable device administration from the app for automatic screen locking. Some TV
   firmware does not expose this feature. Without it the timer only finishes its
   countdown; it cannot force the television off or close other apps.
+- At expiry the service first returns to the TV launcher and then calls
+  `DevicePolicyManager.lockNow()` when the permission is active. This hides the
+  current app and sleeps/locks supported TVs; it is not a power-off command.
 - Screen locking is not a guaranteed TV power-off/HDMI-CEC command. Firmware power
   management may delay background work. Force-stop and reboot do not preserve a
   running timer; check the behavior on the intended television before use.

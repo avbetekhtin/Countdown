@@ -66,6 +66,17 @@ class TvSleepTimerService : Service() {
     }
 
     private fun finishTimer() {
+        sendBroadcast(Intent(ACTION_FINISHED).setPackage(packageName))
+
+        // A regular TV APK cannot terminate other apps or request a power-off.
+        // Returning to the TV launcher is the closest allowed system action.
+        runCatching {
+            startActivity(Intent(Intent.ACTION_MAIN).apply {
+                addCategory(Intent.CATEGORY_HOME)
+                addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+            })
+        }
+
         val policy = getSystemService(DevicePolicyManager::class.java)
         val admin = ComponentName(this, TvDeviceAdminReceiver::class.java)
         try {
@@ -73,7 +84,6 @@ class TvSleepTimerService : Service() {
         } catch (_: SecurityException) {
             // Firmware may revoke or restrict device administration while the timer runs.
         }
-        sendBroadcast(Intent(ACTION_FINISHED).setPackage(packageName))
         stopTimer()
     }
 
