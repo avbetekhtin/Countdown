@@ -10,7 +10,6 @@ import android.content.ComponentName
 import android.content.Intent
 import android.os.Build
 import android.os.IBinder
-import android.os.SystemClock
 import android.Manifest
 import android.content.pm.PackageManager
 import androidx.core.content.ContextCompat
@@ -49,12 +48,12 @@ class TvSleepTimerService : Service() {
     private fun startTimer(durationMs: Long) {
         if (durationMs <= 0) return
         timerJob?.cancel()
-        val endAt = SystemClock.elapsedRealtime() + durationMs
+        val endAt = System.currentTimeMillis() + durationMs
         getSharedPreferences("timer", MODE_PRIVATE).edit().putLong("deadline", endAt).commit()
         startForeground(NOTIFICATION_ID, notification(durationMs))
         timerJob = scope.launch {
             while (isActive) {
-                val remaining = endAt - SystemClock.elapsedRealtime()
+                val remaining = endAt - System.currentTimeMillis()
                 if (remaining <= 0) {
                     finishTimer()
                     break
@@ -124,7 +123,7 @@ class TvSleepTimerService : Service() {
         private const val NOTIFICATION_ID = 2001
 
         fun remaining(context: Context): Long =
-            (context.getSharedPreferences("timer", MODE_PRIVATE).getLong("deadline", 0L) - SystemClock.elapsedRealtime()).coerceAtLeast(0L)
+            (context.getSharedPreferences("timer", MODE_PRIVATE).getLong("deadline", 0L) - System.currentTimeMillis()).coerceAtLeast(0L)
 
         fun format(ms: Long): String {
             val totalSeconds = (ms.coerceAtLeast(0) + 999) / 1_000
