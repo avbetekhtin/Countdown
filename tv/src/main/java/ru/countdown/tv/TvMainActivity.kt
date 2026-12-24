@@ -40,7 +40,6 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.saveable.rememberSaveable
 import android.content.ActivityNotFoundException
-import android.content.pm.PackageManager
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -108,14 +107,10 @@ class TvMainActivity : ComponentActivity() {
 
     private fun requestAdmin() {
         val component = ComponentName(this, TvDeviceAdminReceiver::class.java)
-        if (!packageManager.hasSystemFeature(PackageManager.FEATURE_DEVICE_ADMIN)) {
-            message = "Этот ТВ не поддерживает блокировку приложением. Таймер только завершит отсчёт."
-            return
-        }
         try {
             startActivity(Intent(DevicePolicyManager.ACTION_ADD_DEVICE_ADMIN).putExtra(DevicePolicyManager.EXTRA_DEVICE_ADMIN, component))
         } catch (_: ActivityNotFoundException) {
-            message = "На этом ТВ нет экрана выдачи разрешения. Автоблокировка недоступна."
+            message = "На этом ТВ нет экрана выдачи разрешения. Режим сна недоступен."
         }
 
     }
@@ -156,11 +151,11 @@ class TvMainActivity : ComponentActivity() {
                     TvAction(if (running) "Остановить" else "Запустить таймер") {
                         if (running) cancelTimer() else startTimer(hours, minutes, seconds)
                     }
-                    if (!adminEnabled) TvAction("Разрешить блокировку", ::requestAdmin)
+                    if (!adminEnabled) TvAction("Разрешить режим сна", ::requestAdmin)
                 }
                 Text(if (message.isNotBlank()) message else if (adminEnabled)
-                    "Блокировка включена. После запуска можно вернуться к просмотру кнопкой Home."
-                    else "Автоблокировка выключена. Без разрешения завершится только отсчёт.",
+                    "Режим сна включён. После окончания таймера ТВ уснёт."
+                    else "Режим сна выключен. Без разрешения завершится только отсчёт.",
                     color = Color(0xFFBFC0CE), fontSize = 15.sp)
                 Text("Пульт: стрелки — выбор, OK — действие. Часы, минуты и секунды задаются отдельно.",
                     color = Color(0xFF8D8E9E), fontSize = 14.sp)
